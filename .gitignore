@@ -17,3 +17,19 @@ __pycache__/
 /objetivos/4.regression_did/Tabelas de regressão PSI.html
 /objetivos/4.regression_did/Tabelas de regressão PSI - PNG.zip
 ~$*
+
+# Ambientes virtuais
+venv/
+venv_antigo/
+__pycache__/
+
+# Arquivos auxiliares do LaTeX
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.synctex.gz
+*.fls
+*.fdb_latexmk

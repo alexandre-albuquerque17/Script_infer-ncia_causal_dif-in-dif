@@ -1,0 +1,624 @@
+\documentclass[12pt,a4paper]{article}
+
+% ---------- Codificação e idioma ----------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazilian]{babel}
+
+% ---------- Fonte Times (para usar a fonte padrão do LaTeX, apague a linha abaixo) ----------
+\usepackage{mathptmx}
+\usepackage[protrusion=false,expansion=true]{microtype}
+
+% ---------- Página e parágrafos ----------
+\usepackage[a4paper,top=3cm,bottom=2cm,left=3cm,right=2cm]{geometry}
+\usepackage{setspace}
+\usepackage{indentfirst}
+\usepackage{titlesec}
+
+\onehalfspacing
+\setlength{\parindent}{1.25cm}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{2em}
+
+% ---------- Espaçamento das seções ----------
+\titlespacing{\section}{0pt}{18pt}{12pt}
+\titlespacing{\subsection}{0pt}{12pt}{8pt}
+\titlespacing{\subsubsection}{0pt}{10pt}{6pt}
+
+% ---------- Pacotes ----------
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{makecell}
+\usepackage{array}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\usepackage{caption}
+\usepackage{ragged2e}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+\addto\captionsbrazilian{\renewcommand{\figurename}{Gráfico}\renewcommand{\tablename}{Tabela}}
+\captionsetup{
+    font=small,
+    labelsep=endash,
+    justification=centering,
+    singlelinecheck=true
+}
+
+% ---------- Padronização de fontes e notas ----------
+
+\newcommand{\fonte}[1]{%
+    \par\vspace{3pt}
+    {\footnotesize\centering
+    \setlength{\parindent}{0pt}
+    Fonte: #1\par}
+}
+
+\newcommand{\nota}[1]{%
+    \par\vspace{2pt}
+    {\footnotesize\justifying\setlength{\parindent}{0pt}\noindent Nota: #1\par}
+}
+
+\title{\textbf{Efeitos do Programa de Sustentação do Investimento (PSI) sobre o mercado de trabalho formal: uma abordagem de diferença em diferenças por intensidade de exposição}}
+\author{Alexandre Freire de Albuquerque Alves}
+\date{}
+
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.8}
+\begin{document}
+
+\maketitle
+
+% ======================= RESUMO =======================
+\section*{RESUMO}
+
+Este estudo investigou os efeitos do Programa de Sustentação do Investimento (PSI), que buscou sustentar o investimento com o propósito de estimular a aquisição e a produção de bens de capital fabricados no país, sobre o mercado de trabalho formal brasileiro entre 2009 e 2013, explorando diferenças predeterminadas na exposição histórica dos municípios aos desembolsos do BNDES/Finame (2002--2004) em um painel de 5.549 municípios. Por meio de modelos de diferença em diferenças (DiD) com intensidade contínua de exposição, estudos de eventos, desagregação por tercis e análises de sensibilidade (robustez), avaliou-se a evolução diferencial do estoque de emprego formal e da proxy da massa salarial real. A unidade de análise é o município-ano, de 2005 a 2013. O pré-tratamento compreende 2005--2008, sendo 2008 o ano de referência do estudo de evento; 2009 é considerado um ano de transição, dado que o programa foi implementado em julho; e 2010--2013 constituem o período pós-tratamento e fundamenta-se em fatores históricos e econométricos. O estudo não encontrou evidências de um fator causal positivo entre as variáveis de resultado.
+
+\noindent\textbf{Palavras-chave:} diferença em diferenças (DiD); PSI; crédito.
+
+\section*{ABSTRACT}
+
+This study investigated the effects of the Investment Support Program (PSI), which sought to sustain investment with the purpose of stimulating the acquisition and production of capital goods manufactured in the country, on the Brazilian formal labor market between 2009 and 2013, exploring predetermined differences in the historical exposure of municipalities to BNDES/Finame (2002--2004) in a panel of 5,549 municipalities. Using difference-in-differences (DiD) models with continuous exposure intensity, event studies, tertile disaggregation, and sensitivity (robustness) analyses, the differential evolution of the formal employment stock and the proxy for real wages was assessed. The unit of analysis is the municipality-year, from 2005 to 2013. The pre-treatment comprises 2005--2008, with 2008 being the reference year of the event study; 2009 is considered a transition year, given that the program was implemented in July; and 2010--2013 constitute the post-treatment period and is based on historical and econometric factors. The study found no evidence of a positive causal factor among the outcome variables.
+
+\noindent\textbf{Keywords:} difference in differences (DiD); PSI; credit.
+
+% ======================= INTRODUÇÃO =======================
+\section{INTRODUÇÃO}
+
+
+\indent A crise financeira internacional de 2008 provocou forte retração do crédito e dos investimentos, sendo frequentemente apontada como a mais grave desde a Grande Depressão (Zubair; Kabir; Huang, 2020). A literatura sugere que restrições financeiras limitam projetos de investimento produtivo, com efeitos sobre a expansão empresarial, a geração de emprego e o crescimento (Stiglitz; Weiss, 1981; Holmstrom; Tirole, 1997), e as pequenas e médias empresas foram particularmente afetadas pelas dificuldades de acesso ao financiamento (Zubair; Kabir; Huang, 2020). A retração do crédito reforçou a necessidade de políticas públicas voltadas à sustentação da atividade econômica e do investimento. Nos países emergentes, a crise interrompeu o forte fluxo de capitais e depreciou suas moedas (Carvalho, 2019).
+
+No Brasil, que acumulava seis trimestres de expansão, o contágio reduziu a liquidez e restringiu o crédito interno e externo, com queda da demanda doméstica. O governo adotou uma atuação anticíclica nos eixos monetário, creditício e fiscal: os bancos públicos (Banco do Brasil, Caixa Econômica Federal e BNDES) expandiram a oferta de crédito em 33\% para compensar a retração dos bancos privados, o Banco Central liberou depósitos compulsórios e reduziu a taxa básica de juros, e a União ampliou o gasto público e desonerou o Imposto sobre Produtos Industrializados (IPI) de setores-chave (Carvalho, 2019). O Banco Nacional de Desenvolvimento Econômico e Social (BNDES) também interveio para mitigar a crise corporativa decorrente das perdas com derivativos cambiais, suprindo a lacuna de crédito deixada por bancos menores (Carvalho, 2019). Ainda assim, a Formação Bruta de Capital Fixo (FBCF) caiu cerca de 20\% entre o terceiro trimestre de 2008 e o primeiro de 2009. Diante disso, a União lançou, em julho de 2009, o Programa de Sustentação do Investimento (PSI) (Machado; Roitman, 2015).
+
+O Programa de Sustentação do Investimento (PSI) buscou sustentar o investimento por meio da redução do custo de financiamento de máquinas e equipamentos, com exigência de índice mínimo de conteúdo nacional de 60\%, objetivando uma mudança das condições de financiamento então vigentes no Fundo Especial de Financiamento de Máquinas e Equipamentos (Finame), inserindo-se na ampliação do crédito público conduzida pelo BNDES, com o propósito de estimular a aquisição e a produção de bens de capital fabricados no país por meio de condições financeiras mais favoráveis (Machado; Roitman, 2015; Bonomo; Brito; Martins, 2015; Barboza et al., 2017; Machado et al., 2014). Sua operacionalização ocorreu predominantemente de forma indireta, ao qual o Finame assumia o risco de crédito e cobrava taxas de juros expressivamente menores (Machado; Roitman, 2015). Portanto, do ponto de vista teórico o PSI pode ser entendido como uma redução do preço final do bem de capital, isto é, do preço do bem somado ao custo de seu financiamento, com o intuito de incentivar as empresas a destinarem mais recursos ao investimento.
+
+Este estudo concentra-se nesse episódio da política de crédito público brasileira e busca responder: os municípios mais expostos ao financiamento de bens de capital antes do PSI tiveram maior crescimento do emprego formal e da massa salarial após o programa? Dado que a hipótese central é que municípios com maior exposição ao crédito do Finame antes do PSI apresentaram, após o programa, crescimento relativamente superior do emprego formal e da massa salarial, em decorrência do estímulo ao investimento produtivo proporcionado pelo crédito mais barato para máquinas e equipamentos.
+
+O objetivo central é estimar esses efeitos explorando diferenças predeterminadas na exposição municipal ao Finame antes de 2009. Os objetivos específicos são: (i) construir um painel município-ano para 2005--2013, combinando desembolsos do BNDES/Finame, indicadores da RAIS e população do IBGE; (ii) construir uma medida de exposição pré-PSI com os desembolsos do Finame de 2002--2004, anteriores ao período de análise; (iii) estimar a mudança diferencial pós-PSI segundo a exposição inicial; (iv) estimar um estudo de evento para examinar pré-tendências e a dinâmica dos efeitos; (v) investigar a heterogeneidade das mudanças diferenciais segundo o nível de exposição histórica ao Finame, por meio de uma especificação por faixas de exposição.
+
+A base do BNDES permitirá identificar a exposição municipal ao Finame antes do PSI, enquanto a RAIS e o IBGE fornecerão os indicadores de emprego formal, massa salarial, população e PIB. A metodologia deste estudo baseia-se no método de diferença em diferenças com tratamento contínuo, comparando a evolução do emprego formal e da massa salarial (RAIS) entre municípios com diferentes níveis de exposição ao Finame em 2002--2004, antes e depois do PSI.
+
+A pesquisa justifica-se pela avaliação empírica de políticas de crédito produtivo direcionado ao estimar os efeitos da expansão do PSI sobre o mercado de trabalho formal, contribui para mensurar a efetividade de intervenções anticíclicas de estímulo ao investimento em bens de capital e para subsidiar o desenho de políticas de desenvolvimento industrial.
+
+% ======================= REVISÃO DE LITERATURA =======================
+\section{REVISÃO DE LITERATURA}
+
+\subsection{Revisão teórica}
+
+\indent A crise financeira global de 2008 desencadeou uma série de eventos que impactou as economias mundiais, tais como: altos níveis de desemprego, instabilidade financeira e social, quebra de bancos, retração econômica, manejo da taxa de juros, entre outros. Originada nos Estados Unidos, a crise financeira de 2008 iniciou devido à falência de diversas instituições financeiras com atrasos de pagamentos sobre um tipo específico de dívida, a hipoteca \textit{subprime} (Maahs, 2014 \textit{apud} Silva; Carmo, 2025). Inicialmente o Brasil não havia sido tão impactado devido ao fortalecimento no que se refere ao setor externo, o que permitiu uma maior resistência a choques exógenos, além de uma política fiscal e monetária que colaborou para um menor impacto, na época (Fonseca, 2013). Mas no terceiro trimestre de 2008 (3T/08), o Brasil não conseguiu mais mitigar as externalidades negativas da crise e assim teve uma redução de créditos destinados à exportação, financiamento de investimentos produtivos e aquisição de produtos, especialmente bens de consumo duráveis (Fonseca, 2013). Salienta-se que esta retração do crédito não é um acaso da crise, pois ela decorre de falhas que já existem no próprio funcionamento do mercado de crédito e que se agravam em momentos de crise.
+
+Diferentemente dos mercados de bens, em que a troca é imediata, no mercado de crédito o pagamento é uma promessa, um prometimento para o futuro, e a informação imperfeita sobre os tomadores faz com que os bancos racionem o crédito (Stiglitz; Weiss, 1981; Jaffee; Stiglitz, 1990). Logo, nesse ambiente, as firmas enfrentam juros mais altos, exigências de garantias e procedimentos altamente custosos; tais exigências ainda advêm com um simples revés, dado que além de uma série de procedimentos altamente burocráticos e minuciosos para o acesso ao crédito, mesmo assim neste mercado as empresas podem receber menos crédito do que solicitaram, ter o pedido negado ou, na pior hipótese, sequer considerar a ideia de solicitar crédito por receio de recusa (Phan et al., 2023). Desse modo, o acesso ao crédito depende de características da firma, como porte, transparência, histórico de endividamento e crescimento, de características dos credores e do ambiente institucional, inclusive das relações das firmas com o governo (Phan et al., 2023). E em uma crise, a exemplo da crise de 2008, quando o capital das firmas e dos intermediários financeiros se reduz, as firmas com menos recursos próprios são as primeiras a perder acesso ao financiamento (Holmstrom; Tirole, 1997). Por isso, a justificativa para a intervenção pública por meio dos programas de investimentos focados em disponibilização de crédito e operação sob a equalização de taxas de juros parte das imperfeições do mercado de crédito.
+
+Considerando um mercado de crédito imperfeito, o Programa de Sustentação do Investimento (PSI) operou sob a equalização; isto significa que o cliente paga menos que a taxa oficial do BNDES e o Tesouro cobre a diferença (Barboza et al., 2017). Lançado em julho de 2009, o programa objetivava estimular a aquisição de bens de capital produzidos no país e, assim, contribuir para a recuperação do investimento (Machado; Roitman, 2015). Por isso, o programa pode ser entendido como uma redução do custo do capital para as firmas. Mediante o exposto, embora tenha sido desenhado com três subprogramas que envolviam bens de capital, exportação e inovação, seu principal instrumento foi a mudança nas condições do BNDES Finame, a principal linha de crédito do banco para a compra de máquinas e equipamentos. As taxas de juros, que antes variavam conforme o \textit{spread} de risco cobrado pelo agente financeiro, foram reduzidas de forma substancial e passaram a ser fixas, chegando, na primeira fase, a 4,5\% ao ano para máquinas e equipamentos e a 7\% ao ano para ônibus e caminhões (Machado; Roitman, 2015).
+
+O PSI foi renovado nove vezes até ser encerrado para novas operações em 2015; o programa desembolsou R\$ 357 bilhões entre 2009 e 2015. Somados aos demais programas equalizáveis do BNDES, esses desembolsos chegaram a 1,75\% do PIB em 2010, e cerca de metade deles ocorreu a taxas inferiores a 5\% ao ano, o que implicava juros reais negativos (Barboza et al., 2017). As linhas do BNDES Finame concentraram 77,5\% desse total.
+
+O mecanismo pelo qual essa redução de custo do programa afetaria o mercado de trabalho pode ser descrito em uma cadeia, pois o crédito mais barato reduz o custo de adquirir máquinas e equipamentos, assim as firmas ampliam o investimento e a escala de produção; por fim, a maior produção eleva a demanda por trabalho e, possivelmente, os salários.
+
+O primeiro elo dessa cadeia, em que o crédito mais barato leva ao aumento do investimento, é explicado pela teoria neoclássica do investimento. A firma investe até que o retorno do capital se iguale ao seu custo de uso, que depende do preço do bem de capital, da taxa de juros, da depreciação e dos impostos (Jorgenson, 1963; Hall; Jorgenson, 1967). Ao reduzir a taxa de juros do financiamento, o PSI reduz o custo de uso de máquinas e equipamentos e eleva o estoque de capital desejado pelas firmas. Para firmas com restrição de crédito, o efeito tende a ser maior, pois seu investimento depende da disponibilidade de recursos, e não apenas da rentabilidade dos projetos (Fazzari; Hubbard; Petersen, 1988).
+
+O segundo elo, do investimento ao emprego, é menos direto. Pela teoria da demanda por fatores, a queda no custo do capital gera dois efeitos opostos sobre o trabalho (Hamermesh, 1993). O efeito substituição leva a firma a trocar trabalhadores por máquinas, que ficaram relativamente mais baratas, enquanto o efeito escala reduz o custo de produção, amplia a produção e eleva a demanda por todos os insumos, inclusive trabalho. Portanto, vale frisar que o investimento só gera mais emprego se o efeito escala for maior que o efeito substituição. Evidências recentes sobre incentivos ao investimento nos Estados Unidos indicam que o efeito escala predominou, pois o emprego aumentou, mas os salários médios não (Garrett; Ohrn; Suárez Serrato, 2020; Curtis et al., 2021).
+
+O efeito do programa depende também de quem recebe o crédito, ponto sobre o qual a literatura apresenta visões concorrentes. A visão de política industrial argumenta que bancos públicos de desenvolvimento suprem o crédito de longo prazo que o setor privado não oferece, viabilizando investimentos e o surgimento de novos setores (Gerschenkron, 1962; Armendáriz de Aghion, 1999). A visão política sustenta que o controle estatal do crédito pode atender a objetivos políticos e gerar má alocação de recursos, com bancos públicos favorecendo firmas politicamente conectadas (La Porta; Lopez-de-Silanes; Shleifer, 2002; Khwaja; Mian, 2005). Há ainda a questão da adicionalidade, pois se o crédito subsidiado for tomado por firmas que investiriam de qualquer forma, mesmo sem o subsídio, seu efeito sobre o investimento e o emprego será pequeno, e o subsídio funcionará como uma transferência às firmas (Lazzarini et al., 2015). No Brasil, essa preocupação é relevante porque o crédito direcionado se concentra em grandes empresas, que têm acesso a outras fontes de financiamento, pois o crédito concedido a grandes empresas industriais e de infraestrutura passou de R\$ 84,0 bilhões em 2007 para R\$ 181,4 bilhões em 2010 (Lundberg, 2011 \textit{apud} Nunes; Alvim, 2021). Por isso, o crédito efetivamente recebido não pode ser usado como medida de tratamento, pois reflete essa seleção. Por essas razões, o sinal e a magnitude do efeito do PSI sobre o emprego formal são questões empíricas.
+
+\subsection{Revisão empírica}
+
+\indent A literatura que avalia o PSI concentra-se, em sua maior parte, no desempenho das firmas. Nunes e Alvim (2021) investigam se o aumento do crédito direcionado reduziu a eficácia da política monetária após 2008. Os autores utilizam dados mensais de janeiro de 2003 a maio de 2016, obtidos através do Banco Central, do IBGE e da FGV, e dividem a amostra em outubro de 2008, data em que um teste de quebra estrutural indica mudança no comportamento do crédito direcionado. Com modelos de vetores autorregressivos (VAR), testes de causalidade de Granger e funções impulso-resposta, mostram que, no período em que a participação desse crédito passou de 30,8\% para 50,1\% do total, a taxa Selic deixou de influenciá-lo e passou a afetar apenas o crédito livre. Além disso, após 2008, a expansão do crédito direcionado teve efeito negativo sobre o PIB e sobre o crédito livre, e piorou a percepção de risco do país.
+
+Em perspectiva agregada, Madeira et al. (2018) usam um modelo de equilíbrio geral com agentes heterogêneos e restrições de crédito, calibrado com dados da Relação Anual de Informações Sociais (RAIS) e do Sistema de Informações de Crédito do Banco Central (SCR), para simular o fim dos programas de crédito direcionado, que respondem por cerca de 40\% do crédito às empresas. As simulações indicam aumento do produto e da produtividade e redução da desigualdade, ganhos maiores quando o crédito é focalizado em empreendedores mais pobres ou mais produtivos. Trata-se, porém, de efeitos de longo prazo de todo o sistema de crédito direcionado, e não de uma avaliação do PSI.
+
+Além disso, Machado e Roitman (2015) retomam a questão com um painel de empresas industriais de 2008 a 2011 e regressões com efeitos fixos. Desse modo, os autores não encontraram redução de outros investimentos no ano em que a firma recebeu o financiamento, e a evidência de que as empresas anteciparam investimentos para aproveitar o programa é fraca. Sendo assim, advertem que investir e tomar crédito são decisões simultâneas, de modo que as estimativas devem ser lidas como correlações e não como efeito causal; ademais, apontam como avanço o uso de uma variação exógena na probabilidade de receber o financiamento.
+
+A seleção no acesso ao crédito público e a eficácia do crédito do BNDES também são discutidas fora do PSI. Bonomo, Brito e Martins (2015) investigam se a expansão do crédito direcionado e dos bancos públicos no Brasil após a crise de 2008 alcançou firmas com restrição de crédito ou projetos com benefícios sociais. Os autores combinam o Sistema de Informações de Crédito do Banco Central (SCR), a RAIS e dados contábeis da Economatica, formando um painel de quase um milhão de firmas entre 2004 e 2012. Em uma primeira etapa, estimam modelos \textit{logit} para identificar quais firmas tiveram acesso a esse crédito. Em seguida, estimam painéis dinâmicos por ``\textit{run two-step difference GMM regressions}'' (Bonomo; Brito; Martins, 2015, p. 113), que é uma regressão com o Método dos Momentos Generalizado em diferenças e dois passos para avaliar investimento das firmas de capital aberto. Os dados com contratos de empréstimo de quase um milhão de firmas entre 2004 e 2012 mostram que as firmas maiores, mais antigas e menos arriscadas foram as que mais se beneficiaram da expansão do crédito dirigido pelo governo, e que mais acesso a esse crédito eleva a alavancagem, mas tem efeito insignificante sobre o investimento, o que sugere a substituição de crédito mais caro por crédito subsidiado. Para este estudo, o resultado reforça que o acesso ao crédito público não é aleatório, o que justifica não usar o crédito recebido como medida de tratamento.
+
+Lazzarini et al. (2015) objetivam tratar de dois pontos em seu estudo sobre o BNDES. Em primeiro lugar, a política industrial, segundo a qual o BNDES financia projetos que não seriam realizados sem crédito de longo prazo, e a visão política que, supostamente, o BNDES favorece firmas ineficientes ou politicamente conectadas. Os autores analisam um painel de 286 empresas de capital aberto entre 2002 e 2009, período anterior ao PSI, combinando dados contábeis, informações sobre empréstimos, participações acionárias do BNDES obtidas nos balanços das empresas e dados de doações de campanha do Tribunal Superior Eleitoral (TSE), com regressões em painel com efeitos fixos de firma, ano e setor-ano, complementadas por diferença em diferenças com pareamento. Os autores não encontram efeito consistente dos recursos do BNDES sobre a lucratividade, o valor de mercado ou o investimento das firmas, exceto a redução das despesas financeiras decorrente do subsídio, e concluem que o banco subsidia firmas que poderiam financiar seus projetos com outras fontes.
+
+Machado et al. (2014) estimaram o efeito do PSI sobre o investimento de firmas industriais, com dados da Pesquisa Industrial Anual (PIA) e registros do BNDES, combinando pareamento por escore de propensão e DiD condicional com pareamento. Desse modo, os resultados indicam impacto positivo do programa sobre o nível de investimento das firmas, embora observou-se uma magnitude decrescente entre 2009 e 2010.
+
+Coleman e Feler (2014) avaliam se os bancos públicos ajudaram a evitar uma recessão durante a crise de 2008--2010. Os autores mostram que, após setembro de 2008, o crédito dos bancos privados caiu de forma acentuada, enquanto o dos bancos públicos aumentou, de modo que estes passaram a ser a maioria dos credores. Como as agências públicas se distribuem de forma desigual no território e o crédito é altamente localizado, comparam, por meio de DiD, a evolução do crédito, do produto, do emprego formal e da renda antes e depois da crise entre localidades com alta e baixa participação de bancos públicos. Os resultados indicam melhor desempenho do crédito, da produção e do emprego formal nas localidades com mais bancos públicos. Para reduzir o risco de endogeneidade, eles usam efeitos fixos de localidade, pareamento por escore de propensão e variáveis instrumentais. Mediante o exposto, o estudo trata da oferta geral de crédito dos bancos públicos, e não do financiamento de bens de capital pelo Finame.
+
+Por fim, os estudos do PSI e do crédito do BNDES avaliam sobretudo o investimento e o desempenho das firmas, com resultados que variam entre efeitos positivos (Machado et al.) e efeitos fracos ou ausentes (Machado e Roitman; Bonomo et al.; Lazzarini et al.), enfrentando, então, o problema da seleção e da causalidade reversa. Entre os estudos revisados, nenhum estima o efeito do financiamento de bens de capital pelo Finame, no contexto do PSI, sobre o emprego formal e a massa salarial dos municípios a partir da exposição anterior ao programa; deste modo, o presente artigo busca preencher essa lacuna.
+
+% ======================= METODOLOGIA =======================
+\section{METODOLOGIA}
+
+\indent O problema fundamental da inferência causal é a impossibilidade de observar a mesma unidade simultaneamente sob tratamento e controle (Holland, 1985). Logo, para medir o efeito do PSI, seria necessário saber como teriam evoluído o emprego e a massa salarial dos municípios mais expostos ao Finame se o programa não tivesse existido, isto é, o contrafactual, representado por um grupo de comparação (Ferraro, 2009). Neste estudo, a evolução dos municípios com menor exposição histórica ao Finame constitui uma referência de comparação para os mais expostos. Sua interpretação como contrafactual depende das hipóteses de identificação discutidas a seguir; a construção dessa comparação, por si só, não demonstra como os resultados teriam evoluído na ausência do PSI.
+
+A seção de metodologia está dividida nas subseções: 3.1, que apresenta a estratégia de identificação; 3.2, as hipóteses de identificação; 3.3, os dados e períodos; 3.4, a medida de exposição ao Finame; 3.5, o modelo empírico; 3.6, o estudo de evento; e 3.7, as faixas de exposição e robustez.
+
+\subsection{Estratégia de identificação}
+
+\indent Utiliza-se uma especificação de diferença em diferenças (DiD) por intensidade de exposição, que compara a variação do emprego formal e da proxy de massa salarial antes e depois do PSI entre municípios com diferentes níveis históricos de exposição ao Finame (Gertler et al., 2018; Cunningham, 2021). A evolução dos menos expostos oferece uma referência para os mais expostos, mas a atribuição causal dessa diferença ao programa exige as hipóteses discutidas na Seção 3.2. O lançamento nacional do PSI, em julho de 2009, não implica que todos os municípios tenham recebido desembolsos. A estratégia explora a exposição anterior ao Finame, em vez de classificar os municípios apenas por uma variável binária de recebimento do PSI.
+
+O método DiD explora três características da intervenção: um choque comum e datado, que é a implantação do PSI em 2009; um painel com anos anteriores ao choque; e uma medida de exposição definida antes do programa, que varia entre municípios. O desenho utiliza uma especificação DiD com exposição contínua, cuja variável de intensidade é a exposição histórica predeterminada $Z_i$ (Callaway; Goodman-Bacon; Sant'Anna, 2024). Essa medida não corresponde ao valor do PSI efetivamente recebido, e a regressão linear empregada não estima automaticamente os parâmetros ATT ou ACRT discutidos nessa literatura.
+
+Os métodos alternativos detêm limitações. O pareamento controla apenas características observáveis, ao passo que o acesso ao crédito resulta da seleção de firmas e bancos, de modo que diferenças não observadas podem persistir. O uso de variáveis instrumentais exigiria uma variação exógena na probabilidade de obter financiamento, e Machado e Roitman (2015) relatam que os instrumentos testados, baseados em mudanças nas condições do PSI, tiveram a validade rejeitada. Neste estudo, não se utiliza um instrumento para identificar o efeito do crédito efetivamente recebido. A análise concentra-se na mudança diferencial associada à exposição anterior ao Finame, cuja interpretação causal também depende de hipóteses e não decorre da ausência de um instrumento válido.
+
+A especificação adota uma única data de choque, sem explorar adoção escalonada entre municípios. Isso afasta os problemas de comparação entre diferentes momentos de adoção próprios desse tipo de desenho, mas não resolve as dificuldades associadas à intensidade contínua (Goodman-Bacon, 2021; de Chaisemartin; D'Haultf\oe uille, 2020). O coeficiente de efeitos fixos de dois sentidos (TWFE) é um resumo linear da relação entre exposição e mudança do resultado; com heterogeneidade, não corresponde automaticamente a um efeito causal médio ou marginal de interesse (Callaway; Goodman-Bacon; Sant'Anna, 2024). A especificação por faixas permite examinar desvios da linearidade, mas não elimina a seleção entre níveis de exposição. Os efeitos fixos de município absorvem diferenças permanentes, e os de ano absorvem choques comuns, sem controlar automaticamente choques locais que variam no tempo.
+
+Além disso, usar o crédito concedido ano a ano geraria viés de endogeneidade, por causalidade reversa e seleção de beneficiários, pois municípios em expansão tendem a demandar mais crédito e a apresentar melhor desempenho (Cunningham, 2021; Motoki; Pinho Neto; Rangel, 2026). Por isso, a exposição é medida antes do programa, e o parâmetro de interesse é a diferença na mudança do resultado, entre antes e depois do PSI, para cada desvio-padrão adicional de exposição. Neste desenho, os efeitos comuns no tempo são absorvidos pelos efeitos fixos de ano. Por isso, a regressão não separa um eventual efeito nacional comum do PSI de outros choques contemporâneos, nem permite concluir que todos os municípios receberam crédito do programa.
+
+Desse modo, o parâmetro estimado descreve quanto a mudança média do resultado após o PSI difere conforme a exposição histórica ao Finame. Sua interpretação causal depende das hipóteses de identificação e dos diagnósticos apresentados. A regressão não informa quantos empregos o PSI gerou no Brasil, nem o efeito de um real adicional de crédito do PSI recebido.
+
+\subsection{Hipóteses de identificação}
+
+\indent Para que $\beta$ tenha interpretação causal, são necessárias hipóteses de identificação. A primeira é a de tendências paralelas na ausência do PSI: municípios com diferentes níveis de exposição deveriam apresentar a mesma evolução média contrafactual dos resultados, descontadas as diferenças permanentes e os choques comuns absorvidos pelos efeitos fixos (Gertler et al., 2018; Cunningham, 2021). O estudo de evento oferece um diagnóstico indireto dessa condição no período anterior, mas não observa a trajetória que os municípios teriam seguido sem a política após 2009.
+
+No tratamento contínuo, a comparação entre diferentes níveis de intensidade pode combinar uma resposta causal à dose com diferenças de seleção entre os grupos, mesmo sob tendências paralelas dos resultados sem tratamento (Callaway; Goodman-Bacon; Sant'Anna, 2024). Neste estudo, a exposição histórica ao Finame não identifica diretamente o recebimento do PSI: municípios com exposição registrada igual a zero não constituem, automaticamente, um grupo nunca tratado. Além disso, municípios mais expostos podem diferir dos demais quanto à estrutura produtiva e à resposta a choques econômicos.
+
+A hipótese de tendências paralelas fortes impõe uma restrição adicional às comparações entre doses: para uma mesma dose hipotética, a evolução média potencial dos resultados deve ser comparável entre os grupos de dose. Trata-se de uma restrição sobre médias, e não da exigência de respostas idênticas de todos os municípios (Callaway; Goodman-Bacon; Sant'Anna, 2024). Ela não é testada apenas com resultados pré-programa, nem é comprovada pelo balanço de características observáveis. Neste trabalho, a exposição histórica e a regressão linear não bastam para identificar uma resposta marginal causal ao valor do PSI recebido. Os coeficientes são, portanto, discutidos como mudanças diferenciais associadas à exposição, com interpretação causal condicionada às hipóteses e limitada pelas evidências disponíveis.
+
+A segunda hipótese é a de não antecipação: os resultados anteriores ao programa não devem ter sido alterados pela expectativa de sua implementação. Tratar 2009 separadamente evita agregá-lo ao período pré ou pós, mas não demonstra ausência de antecipação. Os coeficientes anteriores a 2009 no estudo de evento funcionam como diagnósticos de diferenças prévias; desvios podem decorrer de tendências distintas, antecipação ou problemas de mensuração. Avaliam-se suas magnitudes, intervalos de confiança e o teste conjunto, sem exigir estimativas exatamente iguais a zero ou interpretar a ausência de significância como confirmação da hipótese.
+
+A terceira hipótese é a ausência de interferência entre municípios, uma dimensão da \textit{Stable Unit Treatment Value Assumption} (SUTVA). Ela pode falhar quando o crédito é registrado em um município, mas a atividade financiada e os empregos se localizam em outro, ou quando empresas e trabalhadores se deslocam entre localidades. Esses transbordamentos podem afetar tanto os municípios mais expostos quanto os de comparação. A direção do viés depende do sinal e da distribuição dos efeitos entre eles, não sendo possível afirmar, de modo geral, que haverá superestimação. Essa possibilidade limita a interpretação das estimativas locais e sua extrapolação para o efeito agregado do PSI.
+
+Por fim, a interpretação causal requer que outros choques contemporâneos não produzam mudanças diferenciais correlacionadas à exposição inicial. A crise internacional de 2008 e outras políticas de crédito podem ter afetado de modo distinto municípios com diferentes estruturas produtivas. Se esses efeitos estiverem associados à exposição ao Finame, $\beta$ poderá combinar mudanças relacionadas ao PSI com mudanças decorrentes desses fatores. O viés pode ocorrer em qualquer direção, conforme a relação entre exposição e choques omitidos. Os efeitos fixos de UF por ano são utilizados na robustez do modelo para absorver choques comuns aos municípios de cada estado em cada ano; não controlam todos os choques locais. Além do mais, a inclusão de uma tendência linear associada à exposição também é examinada como sensibilidade dependente de forma funcional.
+
+\subsection{Dados e períodos}
+
+\indent A estimação utiliza quatro fontes de dados: (i) a base pública de desembolsos do BNDES/Finame de 2002 a 2004, para construir a exposição municipal anterior ao PSI; (ii) a Relação Anual de Informações Sociais (RAIS), para o estoque de emprego formal e a remuneração média de dezembro; (iii) o Instituto Brasileiro de Geografia e Estatística (IBGE), para as informações populacionais, o Produto Interno Bruto municipal e o valor adicionado bruto da indústria, utilizados na construção da medida de exposição e das covariáveis municipais; e (iv) o Índice Nacional de Preços ao Consumidor Amplo (IPCA), para expressar os valores monetários deflacionados em reais de dezembro de 2008.
+
+A unidade de análise é o município-ano, de 2005 a 2013. O pré-tratamento compreende 2005--2008, sendo 2008 o ano de referência do estudo de evento; 2009 é considerado um ano de transição, dado que o programa foi implementado em julho; e 2010--2013 constituem o período pós-tratamento. A delimitação dessa janela temporal fundamenta-se em fatores históricos e econométricos. Do ponto de vista histórico, o PSI foi lançado em 2009 como uma política anticíclica de caráter inicialmente temporário, em resposta à crise financeira internacional de 2008. Entre 2010 e 2011, o programa foi sucessivamente prorrogado, com elevação das taxas de juros e ampliação de seu orçamento. Em 2012, assumiu papel estratégico no Plano Brasil Maior, com reduções expressivas nas taxas de juros e ampliação dos prazos de financiamento, enquanto, em 2013, seu escopo foi ampliado para contemplar projetos de infraestrutura logística. A escolha de 2013 como limite temporal justifica-se por ser o último ano completo anterior à recessão brasileira, iniciada no segundo trimestre de 2014 (CODACE, 2023). Do ponto de vista econométrico, a extensão da janela temporal poderia incorporar choques macroeconômicos com efeitos heterogêneos sobre o emprego formal e a massa salarial dos municípios, potencialmente correlacionados à exposição histórica ao Finame, dificultando a identificação do parâmetro de interesse. Dessa forma, o recorte temporal busca reduzir a interferência de choques posteriores, concentrando a análise nas mudanças diferenciais observadas nos primeiros anos de vigência do PSI.
+
+As variáveis de resultado são o logaritmo natural do estoque de emprego formal em 31 de dezembro e o logaritmo de uma proxy de massa salarial real. Essa proxy é construída pelo produto do estoque de vínculos ativos em 31 de dezembro pela remuneração média de dezembro, deflacionada pelo IPCA do respectivo mês e expressa em reais de dezembro de 2008. Portanto, representa uma aproximação da massa salarial mensal de dezembro, e não da folha salarial anual efetivamente paga.
+
+O painel inicialmente construído contém 5.549 municípios observados entre 2005 e 2013, totalizando 49.941 observações município-ano. As amostras de estimação são definidas conforme a disponibilidade da exposição histórica, das variáveis de resultado e das covariáveis exigidas em cada especificação. O número efetivo de observações e municípios é apresentado nas respectivas tabelas de resultados.
+
+\subsection{Medida de exposição}
+
+\indent Seja $N$ o número de municípios, indexados por $i$, e $T$ o número de anos, indexados por $t$. A exposição bruta de cada município ($E_i$) é a média anual dos desembolsos do Finame por habitante entre 2002 e 2004, conforme a Equação (1):
+\begin{equation}
+E_i = \frac{1}{3}\sum_{t=2002}^{2004}\frac{F_{it}}{P_{it}}
+\end{equation}
+em que $F_{it}$ é o desembolso do Finame no município $i$ no ano $t$, deflacionado pelo IPCA para reais de dezembro de 2008, e $P_{it}$ é a população do município.
+
+A escolha de usar a média dos desembolsos anuais entre 2002 e 2004 parte do ponto de que os anos anteriores ao programa evitam classificar os municípios pelo crédito efetivamente observado durante a vigência da intervenção, classificação \textit{ex post}. Além disso, do ponto de vista econométrico, a delimitação entre 2002 e 2004 permite separar o período de construção da variável de exposição daquele utilizado para avaliar as tendências pré-tratamento (2005--2008), reduzindo problemas de simultaneidade e causalidade reversa entre a concessão de crédito e as variáveis de resultado. Entretanto, o caráter predeterminado da exposição não garante sua exogeneidade, uma vez que características estruturais dos municípios podem estar associadas tanto à exposição histórica ao Finame quanto às trajetórias posteriores do emprego formal e da massa salarial.
+
+A exposição padronizada ($Z_i$) é um modo de representar um desvio-padrão da distribuição municipal da exposição histórica, conforme a Equação (2):
+\begin{equation}
+Z_i = \frac{E_i - \mu}{\sigma}
+\end{equation}
+em que $\mu$ e $\sigma$ são a média e o desvio-padrão de $E_i$ entre os municípios. Assim, $Z_i = 1$ indica um município com exposição a um desvio-padrão acima da média. A média e o desvio-padrão são calculados com uma observação por município, antes de replicar a exposição no painel. A exposição ($E_i$) igual a zero indica ausência de financiamento registrado nas bases e nos cruzamentos utilizados para 2002--2004, e não ausência de recebimento do PSI depois de 2009. Limitações de cobertura, especialmente em 2004, e eventuais falhas nos cruzamentos com a população devem ser consideradas na interpretação da medida e das estimativas.
+
+A padronização da exposição em unidades de desvio-padrão ($Z_i$) evita coeficientes numericamente diminutos decorrentes da elevada assimetria de $E_i$ em reais por habitante e permite comparar diretamente um choque típico da distribuição municipal entre especificações. Assim, um acréscimo de 1 desvio-padrão em $Z_i$ simboliza a diferença entre um município com exposição média ($Z_i = 0$) e um município com exposição historicamente elevada ($Z_i = 1$), equivalente a R\$ 175,40 por habitante/ano em desembolsos do Finame entre 2002 e 2004.
+
+\subsection{Modelo empírico}
+
+\indent Para estimar a mudança diferencial pós-PSI associada à exposição histórica ao Finame, inicialmente estima-se uma especificação básica, sem a inclusão de covariáveis municipais adicionais, considerando apenas os efeitos fixos de município e ano. De maneira simples, utiliza-se o método de Mínimos Quadrados Ordinários (MQO) com efeitos fixos. Essa especificação constitui uma referência para a comparação com modelos que incorporam progressivamente diferentes mecanismos de controle. A especificação geral já adicionada com os controles é apresentada na Equação (3):
+\begin{equation}
+\begin{aligned}
+Y_{it} ={}& \alpha_i + \lambda_t + \beta_1 (Z_i D_t) + \beta_2 (Z_i M_t) \\
+&+ \sum_{s \neq 2008} \gamma_s' X_{i,2005} \mathbf{1}\{t=s\} + \rho\,[Z_i \times (t-2008)] + \varepsilon_{it}
+\end{aligned}
+\end{equation}
+
+A estratégia empírica contempla quatro especificações econométricas, com a inclusão progressiva de controles, em que $Y_{it}$ é, alternadamente, o logaritmo natural do estoque de emprego formal e o logaritmo da proxy de massa salarial real do município $i$ no ano $t$; $\alpha_i$ são efeitos fixos de município; $\lambda_t$ são efeitos fixos de ano; $Z_i$ é a exposição padronizada da Equação (2); $D_t$ vale 1 em 2010--2013 e 0 nos demais anos da amostra; $M_t$ vale 1 em 2009 e 0 nos demais anos; $X_{i,2005}$ é composto pelo logaritmo do PIB per capita, pelo logaritmo da população e pela participação do valor adicionado bruto da indústria no PIB municipal, mensurados em 2005 e interagidos com os indicadores anuais; $\rho$ representa o coeficiente da tendência temporal linear diferenciada pela exposição histórica; e $\varepsilon_{it}$ é o termo de erro.
+
+Os coeficientes de interesse são $\beta_1$ e $\beta_2$. O coeficiente $\beta_1$ mostra como a mudança do resultado entre o período anterior ao PSI (2005--2008) e o posterior (2010--2013) difere entre municípios com maior exposição, por desvio-padrão de $Z_i$. O coeficiente $\beta_2$ capta a mesma diferença no ano de transição (2009). Os erros-padrão são agrupados no município, permitindo considerar a dependência temporal dos erros dentro de cada município.
+
+A estratégia empírica contempla quatro especificações econométricas, pois a inclusão progressiva desses controles busca avaliar a sensibilidade (robustez) das estimativas a diferentes fontes potenciais de confundimento. Portanto, a primeira estratégia corresponde ao modelo básico, incorporando apenas os efeitos fixos de município e ano, enquanto a segunda acrescenta as covariáveis municipais interagidas com os indicadores anuais. A terceira substitui os efeitos fixos de ano ($\lambda_t$) por efeitos fixos de UF $\times$ ano ($\lambda_{u(i),t}$), permitindo absorver choques temporais específicos de cada unidade federativa. Por fim, a quarta especificação incorpora uma tendência temporal linear interagida com a exposição histórica ao Finame.
+
+\subsection{Estudo de evento}
+
+\indent Para examinar diferenças prévias e a evolução das trajetórias relativas, estima-se um estudo de evento que interage a exposição histórica padronizada no período de 2005 a 2013, tomando 2008 como referência. Inicialmente, consideram-se os efeitos fixos de município e ano, conforme a Equação (4), seguindo-se a inclusão progressiva de controles apresentada na Seção 3.5:
+\begin{equation}
+Y_{it} = \alpha_i + \lambda_t + \sum_{\substack{s=2005 \\ s \neq 2008}}^{2013} \delta_s \,[Z_i \cdot \mathbf{1}\{t=s\}] + \varepsilon_{it}
+\end{equation}
+em que $\mathbf{1}\{t=s\}$ indica que a observação pertence ao ano $s$, e a soma abrange os anos de 2005 a 2013, excluindo 2008. Cada $\delta_s$ descreve o diferencial associado a um desvio-padrão adicional de exposição naquele ano em relação a 2008.
+
+Seguindo a inclusão progressiva dos controles apresentados na Seção 3.5, a Equação (5) apresenta a quarta especificação, que corresponde à especificação completa do modelo de estudo de evento, incorporando simultaneamente todos os controles embutidos --- as covariáveis municipais iniciais interagidas com indicadores anuais, os efeitos fixos de UF $\times$ ano e a tendência temporal linear diferenciada pela exposição histórica ao Finame --- com o objetivo de obter resultados controlados para características observáveis e tendências preexistentes:
+\begin{equation}
+\begin{aligned}
+Y_{it} ={}& \alpha_i + \lambda_{u(i),t} + \sum_{s \notin \{2007,2008\}} \delta_s \,[Z_i \cdot \mathbf{1}\{t=s\}] \\
+&+ \sum_{s \neq 2008} \gamma_s' X_{i,2005} \mathbf{1}\{t=s\} + \rho\,[Z_i \times (t-2008)] + \varepsilon_{it}
+\end{aligned}
+\end{equation}
+
+Na progressão entre as especificações estimadas para o estudo de evento, a primeira corresponde ao modelo básico da Equação (4), sem covariáveis adicionais; a segunda incorpora o logaritmo do PIB per capita, o logaritmo da população e a participação industrial no PIB municipal, mensurados em 2005 e interagidos com os indicadores anuais, permitindo trajetórias diferenciadas segundo as características iniciais dos municípios; a terceira substitui os efeitos fixos de ano ($\lambda_t$) pelos efeitos fixos de UF $\times$ ano ($\lambda_{u(i),t}$), absorvendo choques comuns aos municípios de uma mesma unidade federativa em determinado ano; e a quarta especificação corresponde integralmente à Equação (5), reunindo todos esses controles e acrescentando a tendência temporal linear interagida com a exposição histórica ao Finame ($\rho$).
+
+Na especificação com tendência linear, os anos de 2007 e 2008 são utilizados como âncoras, de modo que os coeficientes das interações anuais representam desvios em relação à trajetória linear associada à exposição histórica. Nas demais especificações, os coeficientes representam o diferencial associado a um desvio-padrão adicional de exposição em cada ano, relativamente a 2008.
+
+\subsection{Faixas de exposição e robustez}
+
+\indent Dado que a Equação (3) pressupõe uma relação linear entre a intensidade de exposição e a mudança diferencial dos resultados, de modo que um acréscimo de um desvio-padrão na exposição está associado sempre à mesma variação estimada, para investigar a heterogeneidade dos efeitos sobre o emprego formal e a massa salarial em diferentes níveis de exposição histórica ao Finame é necessário flexibilizar esse pressuposto e, por isso, adota-se uma especificação por faixas. Nela, os municípios são separados em quatro grupos: exposição registrada igual a zero e três faixas definidas pelos tercis da distribuição de exposição estritamente positiva, correspondentes aos níveis baixo, médio e alto. A separação dos municípios com exposição igual a zero decorre da concentração de observações nessa condição, cuja inclusão no cálculo dos tercis poderia comprometer a diferenciação entre os níveis positivos de exposição.
+
+Os cortes são calculados utilizando uma única observação por município; portanto, essa estratégia permite investigar se as mudanças diferenciais posteriores ao PSI apresentam magnitudes e sinais distintos entre as faixas de exposição, sem impor uma relação linear ou pressupor que essas mudanças sejam crescentes com a intensidade de exposição. Para tanto, estima-se a Equação (6):
+\begin{equation}
+\begin{aligned}
+Y_{it} ={}& \alpha_i + \lambda_{u(i),t}
+ + \sum_{g=1}^{3}\left[\beta_g (G_{ig} D_t) + \theta_g (G_{ig} M_t)\right] \\
+&+ \sum_{s \neq 2008} \gamma_s' X_{i,2005} \mathbf{1}\{t=s\} + \varepsilon_{it}
+\end{aligned}
+\end{equation}
+em que $G_{ig}$ indica o pertencimento do município à faixa positiva $g$, com $g = 1, 2, 3$, correspondentes às exposições baixa, média e alta. A faixa de exposição registrada igual a zero é a categoria de referência. Os coeficientes $\beta_g$ descrevem a diferença na mudança média entre cada faixa positiva e a referência, comparando 2010--2013 com 2005--2008; os coeficientes $\theta_g$ descrevem a diferença referente a 2009. O grupo de referência reúne municípios sem financiamento histórico registrado. A especificação por faixas incorpora as covariáveis municipais de 2005 interagidas com os indicadores anuais e os efeitos fixos de UF $\times$ ano.
+
+A especificação por faixas flexibiliza a relação linear entre exposição e mudança do resultado, mas mantém hipóteses sobre a comparação entre grupos e depende dos cortes adotados. A discretização não elimina diferenças de seleção nem transforma os coeficientes em respostas causais à dose por si só (Callaway; Goodman-Bacon; Sant'Anna, 2024).
+
+Diferenças entre as faixas podem revelar heterogeneidade da associação entre exposição e resultados, mas um padrão monotônico, se observado, não comprovaria isoladamente o mecanismo do PSI ou a hipótese de tendências paralelas fortes.
+
+Para avaliar a existência de tendências diferenciais anteriores à implementação do PSI, utiliza-se o teste conjunto de Wald, cuja hipótese nula estabelece que os coeficientes das interações referentes ao período pré-tratamento são conjuntamente iguais a zero. O teste é aplicado às especificações de exposição contínua, com e sem tendência temporal linear, e à especificação por faixas de exposição. A rejeição da hipótese nula indica evidências de diferenças nas trajetórias anteriores ao programa, enquanto sua não rejeição não garante a validade da hipótese de tendências paralelas, constituindo apenas um diagnóstico das condições de identificação do modelo.
+
+Por fim, realizam-se análises de sensibilidade que: (i) substituem o ano-base das covariáveis municipais de 2005 por 2008; (ii) utilizam uma transformação logarítmica da exposição histórica, $\ln(1 + E_i)$, posteriormente padronizada; (iii) excluem municípios acima do percentil 99 da distribuição de exposição estritamente positiva; e (iv) excluem municípios acima do percentil 95 dessa mesma distribuição. Os erros-padrão permanecem agrupados por município.
+
+Os cortes são calculados com uma observação por município, considerando a distribuição de exposição estritamente positiva, mantendo os empates no limiar, os municípios com exposição igual a zero e a mesma escala de padronização de $Z_i$ entre os recortes. As exclusões alteram a composição da amostra, enquanto a transformação logarítmica permite avaliar a sensibilidade à forma funcional da exposição. A comparação entre especificações considera sinal, magnitude, intervalos de confiança e tamanho da amostra, sem selecionar resultados apenas pelo valor-p ou interpretar estabilidade como prova de causalidade.
+
+% ======================= RESULTADOS =======================
+\section{RESULTADOS E DISCUSSÃO}
+
+\indent Esta seção apresenta os resultados empíricos da avaliação dos efeitos do PSI sobre o mercado de trabalho formal municipal. A análise fundamenta-se em um painel composto por 5.549 municípios brasileiros observados anualmente entre 2005 e 2013, totalizando 49.941 observações. A Tabela 1 sintetiza as estatísticas descritivas da exposição histórica ao Finame, das variáveis de resultado e das covariáveis de controle utilizadas no estudo.
+
+\begin{table}[htbp]
+\centering
+\singlespacing
+\caption{Estatísticas descritivas das variáveis do painel municipal (2005--2013)}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Variáveis & N & Média & Desvio-Padrão \\
+\midrule
+pre\_expo\_E\_i & 50.012 & 44,5500 & 175,4000 \\
+expo\_padroniz\_Z\_i & 50.012 & 0,0000 & 1,0000 \\
+emprego\_3112 & 50.075 & 7.457,5400 & 78.480,6400 \\
+massa\_salarial\_real & 50.075 & 11.103.301,1900 & 159.827.798,0700 \\
+populacao & 50.075 & 34.231,5000 & 202.515,3800 \\
+pib\_per\_capita & 50.075 & 11.774,9600 & 14.920,0400 \\
+vab\_industria\_pc & 50.075 & 2.570,9200 & 9.437,9400 \\
+\bottomrule
+\end{tabular*}
+\par\medskip
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Variáveis & Mínimo & Mediana & Máximo \\
+\midrule
+pre\_expo\_E\_i & 0,0000 & 0,0000 & 4.505,9500 \\
+expo\_padroniz\_Z\_i & -0,2500 & -0,2500 & 25,4400 \\
+emprego\_3112 & 1,0000 & 912,0000 & 5.247.904,0000 \\
+massa\_salarial\_real & 461,6400 & 722.948,8600 & 11.660.962.859,5500 \\
+populacao & 804,0000 & 10.987,0000 & 11.821.873,3700 \\
+pib\_per\_capita & -1.459,8300 & 8.061,2000 & 777.099,8300 \\
+vab\_industria\_pc & -78.992,1000 & 597,3700 & 638.777,9100 \\
+\bottomrule
+\end{tabular*}
+
+\fonte{Elaboração própria com base nos dados do BNDES/Finame, da RAIS, do IBGE e do IPCA.}
+\end{table}
+
+As estatísticas descritivas da Tabela 1 evidenciam a elevada heterogeneidade e assimetria na distribuição das variáveis municipais no Brasil. O estoque de emprego formal, a proxy da massa salarial real e a população apresentam médias expressivamente superiores às suas respectivas medianas, refletindo a concentração da atividade econômica e populacional em grandes centros urbanos. Destaca-se que a mediana da exposição histórica ao Finame (2002--2004) é igual a zero, indicando que mais da metade dos municípios do painel não registrou desembolsos da linha no período pré-tratamento, enquanto a média é influenciada por localidades com elevado volume de financiamento por habitante. De modo análogo, o PIB per capita e o valor adicionado bruto da indústria per capita exibem ampla dispersão, confirmando discrepâncias estruturais relevantes entre os municípios analisados.
+
+Para estimar a mudança diferencial associada ao Programa de Sustentação do Investimento (PSI) sobre o mercado de trabalho formal municipal, analisam-se duas variáveis de resultado: o logaritmo de uma proxy da massa salarial real e o logaritmo natural do estoque de emprego formal. A estimação parte do modelo de diferença em diferenças (DiD) com intensidade contínua de exposição histórica ao Finame (2002--2004), incorporando progressivamente controles municipais relacionados ao porte e à estrutura produtiva local, sendo estes o logaritmo do PIB per capita, o logaritmo da população e a participação do valor adicionado bruto da indústria no PIB municipal em 2005, interagidos com indicadores anuais, além de efeitos fixos UF $\times$ ano e uma tendência temporal linear diferenciada pela exposição. A Tabela 2 reporta os diferenciais médios estimados para o período pós-tratamento (2010--2013), os respectivos intervalos de confiança e os valores-p do teste de Wald de pré-tendências nas quatro especificações adotadas.
+
+Como as variáveis dependentes estão expressas em logaritmo natural e $Z_i$ é padronizada, os coeficientes $\beta_1$ e $\beta_2$ possuem leitura semielástica direta: multiplicados por 100, indicam a variação percentual aproximada no emprego formal ou na massa salarial real associada a um aumento de 1 desvio-padrão na exposição histórica ao Finame (R\$ 175,40 por habitante/ano, conforme a Tabela 1) no período pós-PSI em relação ao pré-tratamento.
+
+De acordo com os resultados apresentados na Tabela 2 para o período pós-PSI (2010--2013), o modelo sem controles não indica diferencial médio estatisticamente significativo sobre a proxy da massa salarial real ($-0{,}0018$). Ao incluir as covariáveis municipais de 2005 interagidas com indicadores anuais, o coeficiente torna-se positivo e estatisticamente significativo ao nível de 1\% (0,0233***). O teste de Wald rejeita a hipótese nula de ausência de pré-tendências diferenciadas em ambas as especificações ($p = 0{,}000$ e $p = 0{,}002$); a rejeição dessa hipótese é problemática, pois inviabiliza a interpretação causal das estimativas. Quando se incorporam os efeitos fixos de UF $\times$ ano, o teste de Wald não rejeita a hipótese de tendências paralelas ($p = 0{,}2321$) e o diferencial médio pós-PSI reduz-se para 0,0102, permanecendo significativo a 5\%. Por fim, a adição da tendência linear diferenciada pela exposição elimina a significância estatística do coeficiente (0,0021) e também não rejeita a hipótese de pré-tendências paralelas ($p = 0{,}5607$), evidenciando a sensibilidade do resultado à modelagem de tendências preexistentes.
+
+\begin{table}[htbp]
+\centering
+\singlespacing
+\caption{Efeitos diferenciais da exposição histórica ao BNDES/Finame sobre o mercado de trabalho formal (2005--2013)}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{3.1cm}C{2.92cm}C{2.92cm}C{2.92cm}C{2.92cm}@{}}
+\toprule
+Especificação & Sem controles & Covariáveis de 2005 & Covariáveis + UF $\times$ ano & Covariáveis + UF $\times$ ano + tendência \\
+\midrule
+\multicolumn{5}{l}{\textit{Painel A: Massa salarial real}} \\
+Pós-PSI, 2010--2013 ($\beta_1$) &
+\makecell{$-0{,}0018$\\{[}$-0{,}0109$; $0{,}0073${]}} &
+\makecell{$0{,}0233^{***}$\\{[}$0{,}0143$; $0{,}0323${]}} &
+\makecell{$0{,}0102^{**}$\\{[}$0{,}0024$; $0{,}0180${]}} &
+\makecell{$0{,}0021$\\{[}$-0{,}0070$; $0{,}0112${]}} \\[6pt]
+Transição, 2009 ($\beta_2$) &
+\makecell{$-0{,}0049$\\{[}$-0{,}0121$; $0{,}0024${]}} &
+\makecell{$0{,}0120^{***}$\\{[}$0{,}0049$; $0{,}0191${]}} &
+\makecell{$0{,}0064^{*}$\\{[}$-0{,}0008$; $0{,}0137${]}} &
+\makecell{$0{,}0024$\\{[}$-0{,}0053$; $0{,}0102${]}} \\[6pt]
+Wald (valor-p) & 6,187e-05 & 0,002533 & 0,2321 & 0,5607 \\
+Municípios & 5.549 & 5.549 & 5.549 & 5.549 \\
+Observações & 49.941 & 49.941 & 49.941 & 49.941 \\
+\midrule
+\multicolumn{5}{l}{\textit{Painel B: Emprego formal}} \\
+Pós-PSI, 2010--2013 ($\beta_1$) &
+\makecell{$0{,}0072^{**}$\\{[}$0{,}0007$; $0{,}0137${]}} &
+\makecell{$0{,}0135^{***}$\\{[}$0{,}0065$; $0{,}0206${]}} &
+\makecell{$0{,}0077^{**}$\\{[}$0{,}0009$; $0{,}0144${]}} &
+\makecell{$0{,}0023$\\{[}$-0{,}0057$; $0{,}0104${]}} \\[6pt]
+Transição, 2009 ($\beta_2$) &
+\makecell{$0{,}0041$\\{[}$-0{,}0015$; $0{,}0096${]}} &
+\makecell{$0{,}0077^{**}$\\{[}$0{,}0013$; $0{,}0141${]}} &
+\makecell{$0{,}0066^{*}$\\{[}$-0{,}0001$; $0{,}0134${]}} &
+\makecell{$0{,}0040$\\{[}$-0{,}0033$; $0{,}0112${]}} \\[6pt]
+Wald (valor-p) & 0,0001374 & 0,01389 & 0,1002 & 0,2607 \\
+Municípios & 5.549 & 5.549 & 5.549 & 5.549 \\
+Observações & 49.941 & 49.941 & 49.941 & 49.941 \\
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}
+\begin{minipage}{\textwidth}
+\nota{IC de 95\% entre colchetes abaixo dos coeficientes. Erros-padrão agrupados por município. * $p<0{,}10$ | ** $p<0{,}05$ | *** $p<0{,}01$. O teste de Wald avalia conjuntamente as pré-tendências.}
+\fonte{Elaboração própria com base nos dados do BNDES/Finame, da RAIS, do IBGE e do IPCA.}
+\end{minipage}
+\end{table}
+
+No Painel B da Tabela 2, que apresenta as estimativas para o logaritmo do emprego formal no período pós-PSI (2010--2013), observa-se padrão semelhante ao da massa salarial. O diferencial médio estimado é positivo e estatisticamente significativo no modelo sem controles (0,0072**) e amplia-se com a inclusão das covariáveis municipais de 2005 interagidas com indicadores anuais (0,0135***).
+
+Entretanto, em ambas as especificações, o teste de Wald rejeita a hipótese nula de ausência de pré-tendências ($p = 0{,}0001$ e $p = 0{,}0139$), indicando que municípios mais expostos ao Finame já seguiam trajetórias distintas de emprego antes do programa, o que compromete a interpretação causal dessas estimativas. Ao incorporar os efeitos fixos de UF $\times$ ano, o teste de Wald não rejeita a hipótese de tendências paralelas ($p = 0{,}1002$) e o coeficiente reduz-se para 0,0077**, permanecendo significativo a 5\%. Por fim, a inclusão da tendência linear diferenciada pela exposição elimina a significância estatística do diferencial médio (0,0023), com $p = 0{,}2607$ no teste de pré-tendências, indicando que a associação positiva estimada é sensível ao controle de tendências lineares preexistentes.
+
+A inspeção visual das trajetórias pré-tratamento (2005--2008) permite diagnosticar a plausibilidade da hipótese de tendências paralelas e funciona como exercício de robustez para os resultados agregados. Para complementar as estimativas médias do modelo DiD e avaliar a dinâmica temporal dos diferenciais associados à exposição histórica ao Finame, os Gráficos 1 e 2 apresentam os resultados do estudo de eventos para as duas variáveis de resultado, acompanhados dos respectivos intervalos de confiança de 95\%. Em cada painel, comparam-se a especificação sem controles (série em azul) e a especificação completa com covariáveis de 2005, efeitos fixos de UF $\times$ ano e tendência linear da exposição (série em laranja), destacando-se na faixa sombreada o ano de transição de 2009.
+
+\begin{figure}[htbp]
+\centering
+\singlespacing
+\caption{Estudo de eventos: efeito dinâmico da exposição ao BNDES/Finame sobre a massa salarial real (2005--2013)}
+\includegraphics[width=0.9\textwidth]{grafico1.png}
+
+\vspace{2pt}
+\begin{minipage}{0.95\textwidth}
+\nota{Série azul = modelo sem controles; série laranja = modelo completo (covariáveis 2005 + UF $\times$ ano + tendência linear); faixa sombreada = ano de transição (2009).}
+\fonte{Elaboração própria com base nos dados do BNDES/Finame, da RAIS, do IBGE e do IPCA.}
+\end{minipage}
+\end{figure}
+
+O Gráfico 1 indica que, para a proxy da massa salarial real, a especificação sem controles apresenta coeficientes negativos e estatisticamente significativos em 2006 e 2007, corroborando a existência de pré-tendências quando não se controla pela heterogeneidade municipal e estadual. Com a inclusão dos controles e da tendência linear, as estimativas de 2005 e 2006 passam a cruzar a linha de referência zero, indicando ausência de diferenças estatisticamente significativas antes da política.
+
+No ano de transição (2009) e ao longo do período pós-PSI (2010--2013), todos os intervalos de confiança da especificação controlada incluem o zero, e as estimativas passam a exibir uma trajetória descendente e intervalos mais amplos nos anos finais, padrão característico da extrapolação de tendências lineares, reforçando a ausência de ganho salarial robusto associado ao programa.
+
+De modo análogo, o Gráfico 2 evidencia que, para o estoque de emprego formal, o modelo sem controles exibe coeficientes pré-tratamento significativamente abaixo de zero em 2006 e 2007, enquanto a especificação com controles elimina a significância estatística dessas diferenças prévias em 2005 e 2006.
+
+\begin{figure}[htbp]
+\centering
+\singlespacing
+\caption{Estudo de eventos: efeito dinâmico da exposição ao BNDES/Finame sobre o emprego formal (2005--2013)}
+\includegraphics[width=0.9\textwidth]{grafico2.png}
+
+\vspace{2pt}
+\begin{minipage}{0.95\textwidth}
+\nota{Série azul = modelo sem controles; série laranja = modelo completo (covariáveis 2005 + UF $\times$ ano + tendência linear); faixa sombreada = ano de transição (2009).}
+\fonte{Elaboração própria com base nos dados do BNDES/Finame, da RAIS, do IBGE e do IPCA.}
+\end{minipage}
+\end{figure}
+
+Após a implementação do PSI, os coeficientes do modelo controlado permanecem estatisticamente indistinguíveis de zero entre 2009 e 2012, tornando-se ligeiramente negativos apenas em 2013.
+
+Em conjunto, os gráficos de estudo de eventos corroboram os resultados da Tabela 2, pois nos modelos com efeitos fixos de UF $\times$ ano, os anos pré-tratamento (2005--2007) não apresentam significância, confirmando a não rejeição das pré-tendências, e os coeficientes do período pós-PSI (2009--2013) permanecem estatisticamente indistinguíveis de zero.
+
+Por outro lado, ao se observar a trajetória com a especificação completa, nota-se uma inclinação negativa acentuada ao longo de todo o período, indicando que os municípios mais expostos já vinham perdendo participação relativa. Mediante o exposto, a análise dos gráficos indica que os efeitos observados nas especificações da Tabela 2 não são robustos à modelagem de tendências lineares preexistentes, impossibilitando atribuir um efeito causal líquido do PSI sobre o mercado de trabalho formal municipal e confirmando a sensibilidade do modelo.
+
+Para investigar possíveis não linearidades ou efeitos heterogêneos conforme a intensidade de acesso ao crédito, a Tabela 3 apresenta os resultados da estimação da Equação (6), na qual os municípios expostos são classificados em três tercis de exposição histórica ao Finame.
+
+\begin{table}[htbp]
+\centering
+\singlespacing
+\caption{Heterogeneidade dos efeitos por tercis de exposição positiva ao BNDES/Finame (2005--2013)}
+\footnotesize
+\begin{tabular}{llcc}
+\toprule
+Faixa & Medidas & Emprego formal & Massa salarial real \\
+\midrule
+Tercil 1 & 33,3\% & \makecell{$-0{,}0025$\\{[}$-0{,}0234$; $0{,}0183${]}} & \makecell{$0{,}0002$\\{[}$-0{,}0247$; $0{,}0251${]}} \\[6pt]
+Tercil 2 & 66,7\% & \makecell{$-0{,}0083$\\{[}$-0{,}0307$; $0{,}0141${]}} & \makecell{$0{,}0029$\\{[}$-0{,}0235$; $0{,}0292${]}} \\[6pt]
+Tercil 3 & 100\% & \makecell{$-0{,}0077$\\{[}$-0{,}0298$; $0{,}0145${]}} & \makecell{$0{,}0026$\\{[}$-0{,}0226$; $0{,}0277${]}} \\
+\midrule
+Wald & Estatística & 9,77685 & 12,2284 \\
+ & Valor-p & 0,3689 & 0,2007 \\
+\bottomrule
+\end{tabular}
+
+\fonte{Elaboração própria com base nos dados do BNDES/Finame, da RAIS, do IBGE e do IPCA.}
+\end{table}
+
+Tercil é uma forma de dividir um conjunto de dados ordenados em três partes iguais, em que no Tercil 1 estão aproximadamente 33,3\% dos dados, no Tercil 2 estão aproximadamente 66,7\% dos dados e o Tercil 3 corresponde aos 100\%, comparados aos municípios sem exposição (categoria de referência).
+
+Os parâmetros estimados na Tabela 3 não fornecem evidência de efeito estatisticamente robusto do PSI sobre o emprego formal e a massa salarial. A desagregação por faixas de exposição é consistente com a conclusão da especificação principal, mas não permite afirmar que o programa não teve efeito; indica apenas que, neste desenho, não se detectou mudança diferencial associada à exposição histórica ao Finame.
+
+Para o estoque de emprego formal, os coeficientes são ligeiramente negativos em todas as faixas, variando de $-0{,}0025$ no Tercil 1 a $-0{,}0083$ no Tercil 2 e $-0{,}0077$ no Tercil 3, mas nenhum deles apresenta significância estatística.
+
+De modo semelhante, para a proxy da massa salarial real, embora as estimativas pontuais assumam sinal positivo (0,0002 no Tercil 1, 0,0029 no Tercil 2 e 0,0026 no Tercil 3), os valores permanecem próximos de zero e estatisticamente nulos em todos os níveis de exposição.
+
+Em ambos os modelos, os testes de Wald não rejeitam a hipótese nula ao nível de 5\% ($p = 0{,}3689$ para o emprego formal e $p = 0{,}2007$ para a massa salarial real), indicando que, por faixas de exposição, há ausência de diferenciais estatisticamente significativos entre as faixas de intensidade de exposição ao programa.
+
+Os resultados apresentados na Tabela 4 reportam a análise de sensibilidade das estimativas principais à alteração do ano-base das covariáveis municipais de 2005 para 2008, tanto na ausência quanto na presença da tendência linear da exposição ($\rho$).
+
+\begin{table}[htbp]
+\centering
+\singlespacing
+\caption{Análise de sensibilidade: alteração do ano-base das covariáveis municipais (2005 vs. 2008)}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{3.4cm}C{2.85cm}C{2.85cm}C{2.85cm}C{2.85cm}@{}}
+\toprule
+ & 2005 & 2005 & 2008 & 2008 \\
+ & Sem tendência & Com tendência & Sem tendência & Com tendência \\
+\midrule
+\multicolumn{5}{l}{\textit{Painel A: Massa salarial real}} \\
+Pós-PSI, 2010--2013 ($\beta_1$) &
+\makecell{$0{,}0102^{**}$\\{[}$0{,}0024$; $0{,}0180${]}} &
+\makecell{$0{,}0021$\\{[}$-0{,}0070$; $0{,}0112${]}} &
+\makecell{$0{,}0041$\\{[}$-0{,}0041$; $0{,}0122${]}} &
+\makecell{$0{,}0002$\\{[}$-0{,}0091$; $0{,}0094${]}} \\[6pt]
+Transição, 2009 ($\beta_2$) &
+\makecell{$0{,}0064^{*}$\\{[}$-0{,}0008$; $0{,}0137${]}} &
+\makecell{$0{,}0024$\\{[}$-0{,}0053$; $0{,}0102${]}} &
+\makecell{$0{,}0032$\\{[}$-0{,}0042$; $0{,}0107${]}} &
+\makecell{$0{,}0013$\\{[}$-0{,}0064$; $0{,}0089${]}} \\[6pt]
+Tendência linear da exposição ($\rho$) & --- &
+\makecell{$0{,}0016$\\{[}$-0{,}0006$; $0{,}0038${]}} & --- &
+\makecell{$0{,}0008$\\{[}$-0{,}0014$; $0{,}0030${]}} \\[6pt]
+$R^2$ \textit{within} & $-0{,}4798$ & $-0{,}4926$ & 0,0265 & 0,0231 \\
+F robusto & 7,853 & 7,605 & 7,283 & 7,032 \\
+F robusto (valor-p) & 1,683e-26 & 2,874e-26 & 1,106e-23 & 2,416e-23 \\
+Wald de pré-tendências ($\chi^2$) & 4,287 & 1,157 & 2,333 & 1,474 \\
+Wald (graus de liberdade) & 3 & 2 & 3 & 2 \\
+Wald (valor-p) & 0,2321 & 0,5607 & 0,5062 & 0,4784 \\
+Observações & 49.941 & 49.941 & 49.941 & 49.941 \\
+Municípios & 5.549 & 5.549 & 5.549 & 5.549 \\
+\midrule
+\multicolumn{5}{l}{\textit{Painel B: Emprego formal}} \\
+Pós-PSI, 2010--2013 ($\beta_1$) &
+\makecell{$0{,}0077^{**}$\\{[}$0{,}0009$; $0{,}0144${]}} &
+\makecell{$0{,}0023$\\{[}$-0{,}0057$; $0{,}0104${]}} &
+\makecell{$0{,}0025$\\{[}$-0{,}0045$; $0{,}0094${]}} &
+\makecell{$0{,}0009$\\{[}$-0{,}0073$; $0{,}0091${]}} \\[6pt]
+Transição, 2009 ($\beta_2$) &
+\makecell{$0{,}0066^{*}$\\{[}$-0{,}0001$; $0{,}0134${]}} &
+\makecell{$0{,}0040$\\{[}$-0{,}0033$; $0{,}0112${]}} &
+\makecell{$0{,}0042$\\{[}$-0{,}0026$; $0{,}0110${]}} &
+\makecell{$0{,}0034$\\{[}$-0{,}0037$; $0{,}0105${]}} \\[6pt]
+Tendência linear da exposição ($\rho$) & --- &
+\makecell{$0{,}0011$\\{[}$-0{,}0009$; $0{,}0030${]}} & --- &
+\makecell{$0{,}0003$\\{[}$-0{,}0017$; $0{,}0023${]}} \\[6pt]
+$R^2$ \textit{within} & $-0{,}0630$ & $-0{,}0655$ & 0,0233 & 0,0246 \\
+F robusto & 3,877 & 3,739 & 3,886 & 3,746 \\
+F robusto (valor-p) & 9,778e-08 & 1,86e-10 & 8,894e-08 & 1,73e-10 \\
+Wald de pré-tendências ($\chi^2$) & 6,247 & 2,689 & 3,792 & 2,647 \\
+Wald (graus de liberdade) & 3 & 2 & 3 & 2 \\
+Wald (valor-p) & 0,1002 & 0,2607 & 0,2848 & 0,2662 \\
+Observações & 49.941 & 49.941 & 49.941 & 49.941 \\
+Municípios & 5.549 & 5.549 & 5.549 & 5.549 \\
+\bottomrule
+\end{tabular}
+
+\fonte{Elaboração própria com base nos dados do BNDES/Finame, da RAIS, do IBGE e do IPCA.}
+\end{table}
+
+Os resultados da Tabela 4 indicam que o diferencial (Pós-PSI, 2010--2013, $\beta_1$) positivo e estatisticamente significativo observado anteriormente sobre a massa salarial real dos municípios mais expostos (0,0102**) com controles de 2005 deixa de ocorrer quando se condicionam as estimativas às características municipais de 2008 e à tendência linear, reduzindo-se para 0,0041 sem tendência linear e para 0,0002 com tendência linear, enquanto o ano de transição de 2009 ($\beta_2$) perde significância estatística.
+
+Para o emprego formal, os resultados da robustez indicam um caminho semelhante ao trilhado pela proxy de massa salarial real, pois $\beta_1$ apresenta diminuição nos coeficientes, que recuam para 0,0025 e 0,0009, respectivamente, além de também perder significância estatística.
+
+Os resultados detalhados da alteração do ano-base são reportados na Tabela 4, enquanto as tabelas referentes à transformação logarítmica e às exclusões de extremos (p99 e p95) constam em anexo suplementar em razão do limite de páginas.
+
+% ======================= CONCLUSÃO =======================
+\section{CONCLUSÃO}
+
+Os resultados empíricos revelam que, embora especificações intermediárias apontem associações positivas e estatisticamente significativas, esses ganhos não são robustos. Ao condicionar as estimativas às características municipais do ano imediatamente anterior ao programa (2008) ou incorporar tendências temporais lineares diferenciadas pela exposição, os coeficientes aproximam-se de zero e perdem significância estatística, ponto que foi averiguado também no estudo de eventos e pela análise por faixas de exposição. Configura-se, assim, um resultado estatisticamente nulo, o que impede afirmar a existência de um efeito causal positivo do PSI sobre o emprego formal e a massa salarial dos municípios.
+
+A ausência de impacto robusto encontra respaldo nos mecanismos teóricos e nas evidências empíricas discutidas na literatura sobre crédito direcionado. Em primeiro lugar, pela teoria da demanda por fatores, a redução subsidiada do custo de uso de máquinas e equipamentos gera dois movimentos contrários sobre o trabalho: enquanto o efeito escala tende a expandir a produção e a contratação de insumos, o efeito substituição incentiva as firmas a trocarem mão de obra por bens de capital relativamente mais baratos (Hamermesh, 1993). A predominância ou o equilíbrio entre esses efeitos pode resultar em variação líquida nula no emprego formal (Garrett; Ohrn; Suárez Serrato, 2020; Curtis et al., 2021).
+
+Em segundo lugar, a concentração histórica do crédito público em firmas de maior porte e menor restrição financeira (Lundberg, 2011 \textit{apud} Nunes; Alvim, 2021; Bonomo; Brito; Martins, 2015) sugere problemas de baixa adicionalidade, nos quais o financiamento subsidiado do PSI substitui fontes privadas mais onerosas para projetos que seriam executados de qualquer forma (Lazzarini et al., 2015; Bonomo; Brito; Martins, 2015), limitando o transbordamento líquido para o mercado de trabalho local.
+
+Ademais, os testes conjuntos de Wald e a inspeção gráfica das trajetórias anteriores a 2009 apontam indícios de violação da hipótese de tendências paralelas, evidenciando que municípios mais expostos ao Finame já seguiam dinâmicas econômicas próprias antes da intervenção. Soma-se a isso o fato de o desenho com intensidade contínua baseada em exposição histórica não eliminar completamente diferenças de seleção entre níveis de exposição, além de absorver nos efeitos fixos de ano eventuais choques macroeconômicos nacionais comuns do próprio programa. Como também, possíveis transbordamentos espaciais entre municípios vizinhos violando a hipótese de ausência de interferência (SUTVA) e limitações de cobertura nos registros históricos do Finame também restringem a atribuição causal direta.
+
+Para superar essas limitações e aprofundar a compreensão sobre os canais de transmissão da política, abrem-se três frentes prioritárias para o prosseguimento da pesquisa. Metodologicamente, diante dos indícios de pré-tendências e da sensibilidade à inclusão de tendências lineares, mostra-se necessário aplicar a abordagem de análise de sensibilidade \textit{Honest DiD} (Rambachan; Roth, 2023), permitindo delimitar intervalos de confiança válidos sob desvios plausíveis da hipótese de tendências paralelas. Empiricamente, recomenda-se estimar o modelo em subamostras por macrorregiões do Brasil, verificando se a agregação nacional oculta respostas causais heterogêneas condicionadas à estrutura produtiva e ao grau de restrição creditícia regional. Por fim, a desagregação das regressões por setores de atividade econômica do emprego formal permitirá averiguar se os efeitos e sua significância estatística se manifestam de forma distinta entre a indústria diretamente intensiva em bens de capital e os setores de comércio e serviços, distinguindo com maior precisão os efeitos de substituição, escala e multiplicadores locais.
+
+% ======================= REFERÊNCIAS =======================
+\newpage
+\section*{REFERÊNCIAS}
+
+\begingroup
+\raggedright
+\singlespacing
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{12pt}
+
+AMARAL, Ernesto F. L. Principais conceitos em econometria. [S. l.: s. n.], 2009. Aula 4 da disciplina Metodologia Quantitativa. Disponível em: \url{https://www.ernestoamaral.com/docs/dcp033-092/Aula4.pdf}. Acesso em: 10 out. 2026.
+
+ARAÚJO, Bruno César (org.). \textbf{Os métodos estatísticos aplicados à economia segundo cinco abordagens}. [Brasília, DF]: Ipea, [2007?]. Disponível em: \url{https://ipcid.org/evaluation/apoio/cinco%20abordagens%20econometricas.pdf}. Acesso em: 10 out. 2026.
+
+ARMENDÁRIZ DE AGHION, Beatriz. Development banking. \textbf{Journal of Development Economics}, v. 58, n. 1, p. 83--100, 1999.
+
+BARBOZA, Ricardo de Menezes; BORÇA JUNIOR, Gilberto Rodrigues; HORTA, Guilherme Tinoco de Lima; CUNHA, João Marco Braga da; MACIEL, Felipe Guatimosim. \textbf{A indústria, o PSI, o BNDES e algumas propostas}. Rio de Janeiro: BNDES, abr. 2017. 48 p. (Textos para Discussão, n. 114).
+
+BARTIK, Alexander W.; CURRIE, Janet; GREENSTONE, Michael; KNITTEL, Christopher R. The Local Economic and Welfare Consequences of Hydraulic Fracturing. \textbf{American Economic Journal: Applied Economics}, v. 11, n. 4, p. 105--155, 2019.
+
+BONOMO, Marco; BRITO, Ricardo D.; MARTINS, Bruno. The after crisis government-driven credit expansion in Brazil: a firm level analysis. \textbf{Journal of International Money and Finance}, v. 55, p. 111--134, jul. 2015.
+
+CALLAWAY, Brantly; GOODMAN-BACON, Andrew; SANT'ANNA, Pedro H. C. \textbf{Difference-in-Differences with a Continuous Treatment}. arXiv:2107.02637, jan. 2024.
+
+CARVALHO, Lucas Siqueira de. Respostas à crise de 2008: uma análise do Brasil e da China. \textbf{Revista Pesquisa \& Debate}, v. 31, n. 1 (55), 2019.
+
+CHEIN, Flávia. \textbf{Introdução aos modelos de regressão linear}: um passo inicial para compreensão da econometria como uma ferramenta de avaliação de políticas públicas. Brasília, DF: Enap, 2019. 76 p. (Coleção Metodologias de Pesquisa). Disponível em: \url{https://repositorio.enap.gov.br/server/api/core/bitstreams/a9c3ecdc-12c9-4eda-b316-a5efa7426c45/content}. Acesso em: 10 out. 2026.
+
+COLEMAN, Nicholas; FELER, Leo. \textbf{Bank ownership, lending, and local economic performance during the 2008--2010 financial crisis}. Washington, DC: Board of Governors of the Federal Reserve System, mar. 2014. (International Finance Discussion Papers, n. 1099).
+
+COMITÊ DE DATAÇÃO DE CICLOS ECONÔMICOS (CODACE). \textbf{Comitê de Datação de Ciclos Econômicos}: reunião de 31 de janeiro de 2023. Rio de Janeiro: FGV IBRE, 2 fev. 2023. Disponível em: \url{https://portalibre.fgv.br/sites/default/files/2023-02/comunicado-do-comite-de-datacao-de-ciclos-economicos-31_01_2023_minuta.pdf}. Acesso em: 25 nov. 2026.
+
+CUNNINGHAM, Scott. \textbf{Causal Inference}: The Mixtape. New Haven: Yale University Press, 2021.
+
+CURTIS, E. Mark; GARRETT, Daniel G.; OHRN, Eric C.; ROBERTS, Kevin A.; SUÁREZ SERRATO, Juan Carlos. \textbf{Capital investment and labor demand}. Cambridge, MA: NBER, 2021. (NBER Working Paper, n. 29485).
+
+DE CHAISEMARTIN, Clément; D'HAULTF\OE UILLE, Xavier. Two-Way Fixed Effects Estimators with Heterogeneous Treatment Effects. \textbf{American Economic Review}, v. 110, n. 9, p. 2964--2996, 2020.
+
+DUFLO, Esther. Schooling and Labor Market Consequences of School Construction in Indonesia: Evidence from an Unusual Policy Experiment. \textbf{American Economic Review}, v. 91, n. 4, p. 795--813, set. 2001.
+
+FAZZARI, Steven M.; HUBBARD, R. Glenn; PETERSEN, Bruce C. Financing constraints and corporate investment. \textbf{Brookings Papers on Economic Activity}, v. 1988, n. 1, p. 141--195, 1988.
+
+FERRARO, Paul J. Counterfactual thinking and impact evaluation in environmental policy. \textbf{New Directions for Evaluation}, v. 2009, n. 122, p. 75--84, jun. 2009.
+
+FONSECA, Neide da. \textbf{A crise de 2008 e as políticas econômicas no Brasil}. 2013. Monografia (Bacharelado em Ciências Econômicas) -- Instituto de Três Rios, Universidade Federal Rural do Rio de Janeiro, Três Rios, 2013.
+
+GARRETT, Daniel G.; OHRN, Eric; SUÁREZ SERRATO, Juan Carlos. Tax policy and local labor market behavior. \textbf{American Economic Review: Insights}, v. 2, n. 1, p. 83--100, 2020.
+
+GERSCHENKRON, Alexander. \textbf{Economic backwardness in historical perspective}. Cambridge, MA: Harvard University Press, 1962.
+
+GERTLER, Paul J.; MARTÍNEZ, Sebastián; PREMAND, Patrick; RAWLINGS, Laura B.; VERMEERSCH, Christel M. J. \textbf{Avaliação de Impacto na Prática}. 2. ed. Washington, DC: Banco Interamericano de Desenvolvimento e Banco Mundial, 2018.
+
+HALL, Robert E.; JORGENSON, Dale W. Tax policy and investment behavior. \textbf{The American Economic Review}, v. 57, n. 3, p. 391--414, 1967.
+
+HAMERMESH, Daniel S. \textbf{Labor demand}. Princeton: Princeton University Press, 1993.
+
+HOLLAND, Paul W. \textbf{Statistics and Causal Inference}: with discussions by Clark Glymour and Clive Granger. Princeton: Educational Testing Service, set. 1985. 72 p. (Technical Report No. 85-63; Research Report No. 85-40).
+
+HOLMSTROM, Bengt; TIROLE, Jean. Financial Intermediation, Loanable Funds, and the Real Sector. \textbf{The Quarterly Journal of Economics}, v. 112, n. 3, p. 663--691, ago. 1997.
+
+JAFFEE, Dwight; STIGLITZ, Joseph. Credit rationing. In: FRIEDMAN, Benjamin M.; HAHN, Frank H. (ed.). \textbf{Handbook of monetary economics}. Amsterdam: North-Holland, 1990. v. 2, p. 837--888.
+
+JORGENSON, Dale W. Capital theory and investment behavior. \textbf{The American Economic Review}, v. 53, n. 2, p. 247--259, 1963.
+
+KHWAJA, Asim Ijaz; MIAN, Atif. Do lenders favor politically connected firms? Rent provision in an emerging financial market. \textbf{The Quarterly Journal of Economics}, v. 120, n. 4, p. 1371--1411, 2005.
+
+LA PORTA, Rafael; LOPEZ-DE-SILANES, Florencio; SHLEIFER, Andrei. Government ownership of banks. \textbf{The Journal of Finance}, v. 57, n. 1, p. 265--301, 2002.
+
+LAZZARINI, Sergio G.; MUSACCHIO, Aldo; BANDEIRA-DE-MELLO, Rodrigo; MARCON, Rosilene. What do state-owned development banks do? Evidence from BNDES, 2002--09. \textbf{World Development}, v. 66, p. 237--253, 2015.
+
+MACHADO, Luciano; GRIMALDI, Daniel da Silva; ALBUQUERQUE, Breno Emerenciano; SANTOS, Leonardo de Oliveira. \textbf{Additionality of countercyclical credit}: evaluating the impact of BNDES' PSI on the investment of industrial firms. Rio de Janeiro: BNDES, 2014.
+
+MACHADO, Luciano; GRIMALDI, Daniel da Silva; ALBUQUERQUE, Breno Emerenciano. \textbf{Additionality of countercyclical credit}: a cost-effectiveness analysis of the Investment Maintenance Program (PSI). Rio de Janeiro: BNDES, out. 2018. 33 p. (Discussion Papers, n. 129).
+
+MACHADO, Luciano; ROITMAN, Fábio Brener. Os efeitos do BNDES PSI sobre o investimento corrente e futuro das firmas industriais. \textbf{Revista do BNDES}, Rio de Janeiro, n. 44, p. 89--122, dez. 2015.
+
+MADEIRA, Gabriel A.; SERAFIM, Mailliw; KOYAMA, Sergio Mikio; KUWER, Fernando. \textbf{Impactos do Direcionamento de Crédito Sobre a Economia Brasileira}: uma abordagem de equilíbrio geral. Brasília: Banco Central do Brasil, dez. 2018. (Trabalhos para Discussão, n. 490).
+
+MORETTI, Enrico. Local multipliers. \textbf{The American Economic Review}, v. 100, n. 2, p. 373--377, 2010.
+
+MOTOKI, Fabio Yoshio Suguri; PINHO NETO, Valdemar; RANGEL, Victor. Da associação à explicação: fortalecendo o desenho de pesquisa e o raciocínio causal na pesquisa em contabilidade. \textbf{Advances in Scientific and Applied Accounting}, v. 19, n. 1, p. 001--010, 2026.
+
+NUNES, Marivia de Aguiar; ALVIM, Augusto Mussi. Did directed credit impact the effectiveness of Brazilian monetary policy in the post inflation-target period? \textbf{Modern Economy}, v. 12, n. 1, p. 53--72, jan. 2021.
+
+NUNN, Nathan; QIAN, Nancy. The Potato's Contribution to Population and Urbanization: Evidence From A Historical Experiment. \textbf{The Quarterly Journal of Economics}, v. 126, n. 2, p. 593--650, maio 2011.
+
+PHAN, Trang Thu; TA, Linh Nhat; PHAM, Trang Tran Minh; PHAM, Dung Thi Thuy. Credit access and the firm-government connection: is there any link? \textbf{Journal of Risk and Financial Management}, v. 16, n. 11, art. 482, 2023. DOI: \url{https://doi.org/10.3390/jrfm16110482}.
+
+RAMBACHAN, Ashesh; ROTH, Jonathan. A More Credible Approach to Parallel Trends. \textbf{Review of Economic Studies}, v. 90, n. 5, p. 2555--2591, 2023.
+
+SILVA, Guilherme Lima da; CARMO, Walter Ernani Ribeiro do. \textbf{A crise financeira de 2008 e seus impactos no Brasil}. Trabalho de Conclusão de Curso (Tecnologia em Processos Gerenciais) -- Instituto Federal de Educação de São Paulo, Câmpus São João da Boa Vista, São João da Boa Vista, 2025.
+
+STIGLITZ, Joseph E.; WEISS, Andrew. Credit Rationing in Markets with Imperfect Information. \textbf{The American Economic Review}, v. 71, n. 3, p. 393--410, jun. 1981.
+
+ZUBAIR, Siraz; KABIR, Rezaul; HUANG, Xiaohong. Does the financial crisis change the effect of financing on investment? Evidence from private SMEs. \textbf{Journal of Business Research}, v. 110, p. 456--463, 2020.
+
+\endgroup
+
+\end{document}
