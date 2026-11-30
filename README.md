@@ -37,7 +37,7 @@ O notebook final lê os arquivos abaixo na pasta `dados_base's/`, mantendo os no
 | `rais_empr_remuner_2000_2014.xlsx` | `RAIS` |
 
 
-Por fim, esse estudo é um piloto-base para futuros estudos mais robustos e fundamentados. Ele serve apenas como pontapé, pois buscará se adequar as críticas dos pares (acadêmicos, entusiastas de econometria e de linguagens de programação) e melhorar a contextualização em cima do metódo causal usado e do diagnóstico inferindo no texto do artigo realizado. Nada até a última atualização dessa página foi publicado numa revista acadêmica, logo a validade pode (e deve ser questionada).
+Por fim, esse estudo é um piloto-base para futuros estudos mais robustos e fundamentados. Ele serve apenas como pontapé, pois buscará se adequar as críticas dos pares (acadêmicos, entusiastas de econometria e de linguagens de programação) e melhorar a contextualização em cima do metódo causal usado e do diagnóstico inferido no texto do artigo. Nada até a última atualização dessa página foi publicado numa revista acadêmica, logo a validade pode (e deve ser questionada).
 
 ## Att.
 
