@@ -13,7 +13,14 @@ from time import perf_counter
 # 1. CONFIGURAÇÕES — altere aqui para outros artigos
 # ==========================================================
 
-ARQUIVO_TEX = Path("texto/Artigo_PSI_padronizado.tex").resolve()
+if "__file__" in globals():
+    PASTA_TEX = Path(__file__).resolve().parent
+else:
+    PASTA_TEX = Path.cwd()
+    if (PASTA_TEX / "texto" / "converter_latex_pdf.py").is_file():
+        PASTA_TEX = PASTA_TEX / "texto"
+
+ARQUIVO_TEX = PASTA_TEX / "Artigo_PSI.tex"
 # Exemplo: Path(r"C:\Users\DESKTOP\Documents\artigo.tex").resolve()
 
 COMPILADOR = "pdflatex"
